@@ -1,20 +1,21 @@
-# QA Bootcamp: Week 3 starter
+# QA Bootcamp: Week 3
 
-This is your starting point for Week 3. Create your own copy with **Use this template**, then clone your copy.
+Week 3 repository covering SQL data-quality auditing on an online hardware shop database, Python fundamentals, and porting the Week 2 TypeScript profile validator to Python.
 
 ## What's in here
 
-| Folder | What it's for |
+| Path | What it's for |
 |---|---|
-| `data/` | `shop.db`, a SQLite database for an online hardware shop (customers, products, orders, order_items). |
-| `sql/` | Your SQL queries go here. |
-| `python_basics/` | Your Python practice scripts go here. |
-| `src/` | Code you will test: `chatbot/` (a returns-policy chatbot) and `agent/` (a customer-support agent). Treat both as black boxes: test them through their functions and don't read their code. |
-| `tests/` | Your pytest tests. `test_setup.py` checks your environment is ready. |
+| `data/` | `shop.db`, a SQLite database for an online hardware shop (`customers`, `products`, `orders`, `order_items`). |
+| `sql/` | SQL practice and data-quality queries (`sql/data-quality.sql`). |
+| `python_basics/` | Code-along Python scripts covering dictionaries, functions, conditionals (`if`/`elif`/`else`), and `None`. |
+| `src/` | Application and utility code, including `profile_validator.py` plus black-box modules (`chatbot/` and `agent/`). |
+| `tests/` | `pytest` test suite (`test_setup.py` verifies environment readiness). |
 
-## You need
+## Prerequisites
 
-Python 3.9 or newer. Check with `python3 --version` (on Windows: `python --version`).
+- Python 3.9 or newer (`python3 --version` on Linux/macOS, `python --version` on Windows)
+- SQLite CLI or DBeaver (read-only connection recommended when inspecting `data/shop.db`)
 
 ## Set up
 
@@ -24,35 +25,52 @@ Create a virtual environment in the project folder:
 python3 -m venv venv
 ```
 
-Activate it.
+Activate it:
 
-Mac or Linux:
+- **Mac or Linux:**
+  ```bash
+  source venv/bin/activate
+  ```
+- **Windows:**
+  ```powershell
+  venv\Scripts\activate
+  ```
 
-```bash
-source venv/bin/activate
-```
-
-Windows:
-
-```
-venv\Scripts\activate
-```
-
-Install the packages:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Run the tests
+## Run SQL Data-Quality Checks
+
+Run the five data-integrity rule queries against `data/shop.db`:
 
 ```bash
-pytest
+sqlite3 data/shop.db < sql/data-quality.sql
 ```
 
-You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tests can import the code directly:
+Checks covered in `sql/data-quality.sql`:
+1. Orphaned orders referencing non-existent customers
+2. Duplicate customer email addresses
+3. `order_items` rows with zero, negative, or `NULL` quantities
+4. Products with missing or invalid prices
+5. Order total mismatches against summed line items
 
-```python
-from chatbot import ask, all_answers
-from agent import run_agent
+## Run Python Scripts & Validator
+
+Run the practice scripts in `python_basics/`:
+
+```bash
+python3 python_basics/dictionaries.py
+python3 python_basics/functions.py
+python3 python_basics/conditionals.py
+python3 python_basics/none_example.py
 ```
+
+Run the ported profile validator (`is_notified`):
+
+```bash
+python3 src/profile_validator.py
+```
+
